@@ -37,7 +37,8 @@
       'Telefono: ' + d.get('tel'),
       'Per: ' + (d.getAll('motivo').join(', ') || 'da definire'),
       'Dove preferisco: ' + (d.get('modo') || 'da definire'),
-      'Quando richiamarmi: ' + (d.get('quando') || 'quando vuoi')
+      'Quando richiamarmi: ' + (d.get('quando') || 'quando vuoi'),
+      '', 'Ho letto l\'informativa privacy e acconsento al trattamento dei miei dati.'
     ];
     var link = document.createElement('a');
     link.href = 'mailto:' + modulo.dataset.email +
@@ -57,5 +58,74 @@
   storia.querySelector('.storia-chiudi').addEventListener('click', function () {
     storia.open = false;
     document.querySelector('.chi-testo').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+})();
+
+// 5. Recensioni: filtro bambini / adulti, frecce, testo intero in una finestra
+(function () {
+  var sez = document.querySelector('.recensioni');
+  if (!sez) return;
+  var fila = sez.querySelector('.rec-fila');
+  var biglietti = sez.querySelectorAll('.biglietto');
+  var filtri = sez.querySelectorAll('.rec-filtro');
+  filtri.forEach(function (f) {
+    f.addEventListener('click', function () {
+      filtri.forEach(function (x) { x.setAttribute('aria-pressed', x === f ? 'true' : 'false'); });
+      var per = f.dataset.per, n = 0;
+      biglietti.forEach(function (b) {
+        var si = !per || b.dataset.per === per;
+        b.hidden = !si;
+        if (si) b.style.setProperty('--i', n++);
+      });
+      // i biglietti rimasti ondeggiano di nuovo
+      fila.classList.remove('vista'); void fila.offsetWidth; fila.classList.add('vista');
+      fila.scrollTo({ left: 0, behavior: 'smooth' });
+    });
+  });
+  sez.querySelectorAll('.rec-frecce .freccia').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var passo = (biglietti[0].offsetWidth + 22) * (window.innerWidth > 1000 ? 2 : 1);
+      fila.scrollBy({ left: passo * Number(b.dataset.vai), behavior: 'smooth' });
+    });
+  });
+  var dlg = sez.querySelector('.rec-dialogo');
+  sez.querySelectorAll('.rec-leggi').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var b = btn.closest('.biglietto');
+      dlg.querySelector('.rec-d-tema').textContent = b.querySelector('small').textContent;
+      dlg.querySelector('.rec-d-testo').innerHTML = b.querySelector('.rec-tutta').innerHTML;
+      dlg.querySelector('.rec-d-nome').textContent = b.querySelector('.biglietto-piede b').textContent;
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    });
+  });
+  dlg.querySelector('.rec-chiudi').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (ev) { // tocco fuori dalla finestra
+    var r = dlg.getBoundingClientRect();
+    if (ev.target === dlg && (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom)) dlg.close();
+  });
+})();
+
+// 6. Contatto: si sceglie l'area (gravidanza, bambini, adulti) e compaiono le sue voci.
+//    Le voci scelte restano anche cambiando area; sul riquadro dell'area si vede quante sono.
+(function () {
+  var aree = document.querySelectorAll('.area');
+  if (!aree.length) return;
+  var nota = document.querySelector('.aree-nota');
+  aree.forEach(function (a) {
+    a.addEventListener('click', function () {
+      aree.forEach(function (x) {
+        var si = x === a;
+        x.setAttribute('aria-selected', si ? 'true' : 'false');
+        document.getElementById(x.getAttribute('aria-controls')).hidden = !si;
+      });
+      nota.textContent = 'Puoi sceglierne più di una, anche in aree diverse.';
+    });
+  });
+  document.querySelectorAll('.voci').forEach(function (pannello) {
+    pannello.addEventListener('change', function () {
+      var n = pannello.querySelectorAll('input:checked').length;
+      var conta = document.getElementById(pannello.getAttribute('aria-labelledby')).querySelector('.area-conta');
+      conta.textContent = n; conta.hidden = !n;
+    });
   });
 })();
