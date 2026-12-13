@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="assets/caratteri.css?v=5fed65b7">
 <link rel="icon" href="logo.svg?v=03832129" type="image/svg+xml">
 <link rel="stylesheet" href="assets/base.css?v=20b6df2e">
-<link rel="stylesheet" href="stile.css?v=0afa4ef3">
+<link rel="stylesheet" href="stile.css?v=a001f579">
 </head>
 <body>
 
@@ -59,7 +59,6 @@
   <!-- Il cerchio del percorso: dal concepimento alla crescita -->
   <section class="fasi" id="fasi">
     <h2 class="rivela">In che momento sei?</h2>
-    <p class="nota rivela">Tocca un numero: qui sotto cambia la scheda.</p>
     <div class="ciclo rivela" data-tappa="0">
       <svg class="ciclo-anello" viewBox="0 0 300 300" aria-hidden="true">
         <circle class="ca-base" cx="150" cy="150" r="118"/>
@@ -227,7 +226,7 @@
   <!-- Medicina tradizionale cinese: cinque elementi intorno a yin e yang -->
   <section class="mtc" id="medicina-cinese">
     <h2 class="rivela">La medicina tradizionale cinese</h2>
-    <p class="mtc-testo rivela">Mi ha insegnato a vedere la persona come un insieme in equilibrio, in cui corpo, emozioni e ambiente dialogano. La tradizione parla di yin e yang e di cinque elementi, e a ogni elemento lega una stagione e un sapore.</p>
+    <p class="mtc-testo rivela">La persona è un insieme in equilibrio, in cui corpo, emozioni e ambiente dialogano. La tradizione parla di yin e yang e di cinque elementi, e a ogni elemento lega una stagione e un sapore.</p>
     <div class="mtc-ruota rivela">
       <svg class="mtc-linee" viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="112"/><polygon points="150,38 256.5,115.4 215.8,240.6 84.2,240.6 43.5,115.4"/></svg>
       <svg class="mtc-yy" viewBox="0 0 100 100" aria-hidden="true"><g class="yy"><circle cx="50" cy="50" r="46" fill="#fffdf9" stroke="#2f4a3a" stroke-width="3.8333333333333"/><path d="M50 4 A46 46 0 0 1 50 96 A23 23 0 0 1 50 50 A23 23 0 0 0 50 4 Z" fill="#2f4a3a"/><circle cx="50" cy="27" r="7.6666666666667" fill="#2f4a3a"/><circle cx="50" cy="73" r="7.6666666666667" fill="#fffdf9"/></g></svg>
@@ -428,13 +427,11 @@
                   </div>
       </article>
           </div>
-    <p class="nota corsi-nota">Dopo l&#039;acquisto ricevi per email il link per guardare il corso.</p>
   </section>
   
   <!-- Dal suo Instagram: anteprima del video, il lettore si carica al tocco -->
   <section class="ig">
     <h2 class="rivela">Dal mio Instagram</h2>
-    <p class="nota rivela ig-avviso">Toccando un video carichi un contenuto di Instagram, che può usare i suoi cookie. <a href="privacy.html#cookie">Leggi di più</a></p>
     <div class="griglia-ig">
             <figure class="ig-carta rivela" style="--i:0">
         <button type="button" class="ig-guarda" data-url="https://www.instagram.com/reel/DdXDlHoogRw/" aria-label="Guarda il video">
@@ -569,7 +566,8 @@
   <p class="nota rivela">Lasciami i tuoi contatti. Verifico la disponibilità e ti richiamo io per luogo, giorno e ora.</p>
 
   <div class="prenota-scheda rivela">
-    <form class="modulo" data-email="naturopatainfamiglia@gmail.com">
+    <form class="modulo" data-email="naturopatainfamiglia@gmail.com" data-invio="https://script.google.com/macros/s/AKfycbzg2zly7G2Sjsh2KUEQqUzmYD5b-t6c2Csqfkbr6f-tWkonsm9aM27v--Qmt9yNyEiK/exec">
+      <label class="trappola" aria-hidden="true">Sito <input name="sito" tabindex="-1" autocomplete="off"></label>
       <fieldset class="aree">
         <legend>Per cosa mi scrivi?</legend>
         <div class="aree-scelta" role="tablist" aria-label="Scegli un'area">
@@ -631,15 +629,14 @@
       <label class="campo">Telefono <input name="tel" type="tel" inputmode="tel" autocomplete="tel" required></label>
       <label class="campo">Quando posso richiamarti? <input name="quando" placeholder="per esempio la mattina, o dopo le 18"></label>
       <label class="consenso"><input type="checkbox" name="consenso" required><span>Ho letto l'<a href="privacy.html" target="_blank">informativa privacy</a> e acconsento al trattamento dei miei dati, anche di quelli sulla salute che scelgo di scrivere, per organizzare l'incontro.</span></label>
-      <button class="btn" type="submit">Prepara la richiesta</button>
-      <p class="modulo-nota">Ti si apre una mail per Simona già scritta con questi dati. Per mandarla premi Invia.</p>
+      <button class="btn" type="submit">Invia la richiesta</button>
     </form>
 
     <div class="fatto" hidden>
       <div class="fatto-segno" aria-hidden="true"></div>
-      <h3>Messaggio pronto</h3>
-      <p>Premi invia nella tua app di posta: Simona ti richiama per luogo, giorno e ora.</p>
-      <p class="modulo-nota">Non si è aperto niente? Scrivi a <a href="mailto:naturopatainfamiglia@gmail.com">naturopatainfamiglia@gmail.com</a></p>
+      <h3>Grazie, ti ricontatterò a breve</h3>
+      <p class="fatto-posta" hidden>Premi Invia nella tua app di posta per mandarmi il messaggio.</p>
+      <p class="modulo-nota fatto-errore" hidden>Qualcosa non è andato. Scrivimi a <a href="mailto:naturopatainfamiglia@gmail.com">naturopatainfamiglia@gmail.com</a></p>
       <button type="button" class="indietro">← torna al modulo</button>
     </div>
   </div>
@@ -667,7 +664,7 @@
 
 <a class="btn btn-fisso" href="#contatto">Contattami</a>
 
-<script src="app.js?v=37da4491" defer></script>
+<script src="app.js?v=972f42ba" defer></script>
 <script src="tema.js?v=da21e035" defer></script>
 </body>
 </html>

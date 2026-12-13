@@ -1011,3 +1011,6 @@ html, body { overflow-x: clip; }
 .testata-ig svg { width: 22px; height: 22px; fill: none; stroke: #dd2a7b; stroke-width: 1.8; }
 .testata-ig svg circle:last-child { fill: #dd2a7b; stroke: none; }
 .testata-ig:hover, .testata-ig:focus-visible { transform: translateY(-2px); border-color: #dd2a7b; }
+
+/* Campo nascosto contro lo spam */
+.trappola { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }

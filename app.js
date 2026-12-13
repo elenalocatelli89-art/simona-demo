@@ -31,6 +31,36 @@
   modulo.addEventListener('submit', function (ev) {
     ev.preventDefault();
     var d = new FormData(modulo);
+    var bottone = modulo.querySelector('button[type=submit]');
+    var invio = modulo.dataset.invio;
+    function mostraFatto(posta, errore) {
+      fatto.querySelector('.fatto-posta').hidden = !posta;
+      fatto.querySelector('.fatto-errore').hidden = !errore;
+      modulo.hidden = true;
+      fatto.hidden = false;
+      fatto.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    // Invio al foglio Google: la risposta non si può leggere (no-cors), basta che la richiesta parta
+    if (invio) {
+      var dati = new URLSearchParams();
+      ['nome', 'tel', 'modo', 'quando', 'consenso', 'sito'].forEach(function (k) { dati.append(k, d.get(k) || ''); });
+      dati.append('motivi', d.getAll('motivo').join(', '));
+      // L'apostrofo dice al foglio che il telefono è un testo: così non perde lo zero iniziale
+      dati.set('tel', "'" + (d.get('tel') || ''));
+      bottone.disabled = true;
+      fetch(invio, { method: 'POST', mode: 'no-cors', body: dati })
+        .then(function () {
+          modulo.reset();
+          document.querySelectorAll('.area-conta').forEach(function (c) { c.hidden = true; });
+          mostraFatto(false, false);
+        })
+        .catch(function () { mostraFatto(false, true); })
+        .then(function () { bottone.disabled = false; });
+      return;
+    }
+
+    // Senza foglio: mail già scritta nell'app di posta di chi scrive
     var righe = [
       'Ciao Simona, vorrei un incontro.', '',
       'Nome: ' + d.get('nome'),
@@ -47,9 +77,7 @@
     document.body.appendChild(link);
     link.click();
     link.remove();
-    modulo.hidden = true;
-    fatto.hidden = false;
-    fatto.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    mostraFatto(true, false);
   });
   document.querySelector('.indietro').addEventListener('click', function () { fatto.hidden = true; modulo.hidden = false; });
 
