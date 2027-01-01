@@ -157,3 +157,17 @@
     });
   });
 })();
+
+// 7. Eventi con una data: il giorno dopo l'evento la riga sparisce da sola
+document.querySelectorAll('.riga[data-fino]').forEach(function (r) {
+  if (new Date() > new Date(r.dataset.fino + 'T23:59:59')) r.remove();
+});
+
+// 8. Locandina di un evento: si apre sopra la pagina; senza finestre (browser vecchi) si apre l'immagine
+document.querySelectorAll('.riga[data-locandina]').forEach(function (r) {
+  var dlg = document.getElementById(r.dataset.locandina);
+  if (!dlg || !dlg.showModal) return;
+  r.addEventListener('click', function (ev) { ev.preventDefault(); dlg.showModal(); dlg.scrollTop = 0; });
+  dlg.querySelector('.rec-chiudi').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (ev) { if (ev.target === dlg) dlg.close(); }); // tocco fuori
+});

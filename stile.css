@@ -361,6 +361,15 @@ section { padding: 84px 22px; }
 .riga-quando { font: 500 1.45rem/1 var(--font-mano); color: var(--accento2); }
 .riga-cosa { color: var(--tenue); font-size: .95rem; }
 .riga-cosa b { display: block; font: 400 1.45rem/1.1 var(--font-titoli); color: var(--testo); }
+.riga-apri { display: block; width: fit-content; margin-top: 8px; color: var(--testo); font-weight: 600; border-bottom: 2px solid var(--accento2); }
+.loc-dialogo {
+  width: min(92vw, 560px); max-height: 90svh; overflow: auto; border: 0; border-radius: var(--raggio); padding: 0 0 18px;
+  background: var(--chiaro); text-align: center; box-shadow: 0 30px 80px rgba(35, 53, 40, .35);
+}
+.loc-dialogo::backdrop { background: rgba(35, 53, 40, .45); backdrop-filter: blur(3px); }
+.loc-dialogo[open] { animation: entra .35s ease-out; }
+.loc-dialogo img { display: block; width: 100%; height: auto; }
+.loc-dialogo .btn { margin-top: 18px; }
 .pitto { width: 50px; height: 50px; grid-row: 1 / span 2; grid-column: 2; }
 @media (min-width: 640px) { .pitto { grid-row: auto; grid-column: auto; } }
 .pitto * { fill: none; stroke: var(--bosco); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 120; stroke-dashoffset: 0; }
